@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Harish Sen — Founder & CEO, developer, and technology enthusiast." />
+  <title>Harish Sen | Portfolio</title>
+  <style>
+    :root{
+      --bg:#080b14;--panel:#101625;--panel2:#141c2e;--text:#f4f7ff;
+      --muted:#9aa6bf;--accent:#7c5cff;--accent2:#21d4fd;--line:rgba(255,255,255,.1);
+      --shadow:0 24px 70px rgba(0,0,0,.35);--radius:24px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
+    body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(circle at 15% 10%,rgba(124,92,255,.16),transparent 30%),radial-gradient(circle at 85% 35%,rgba(33,212,253,.10),transparent 28%),linear-gradient(135deg,#080b14,#0b1020 55%,#080b14)}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .container{width:min(1120px,92%);margin:auto}
+    .nav-wrap{position:sticky;top:0;z-index:100;background:rgba(8,11,20,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{font-size:1.18rem;font-weight:850;letter-spacing:-.04em;white-space:nowrap}
+    .brand span{color:var(--accent2)}
+    .nav-links{display:flex;gap:26px;align-items:center;color:var(--muted);font-size:.92rem}
+    .nav-links a{transition:color .2s}.nav-links a:hover{color:white}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid transparent;border-radius:999px;padding:12px 19px;font-weight:750;transition:transform .25s,box-shadow .25s,background .25s;cursor:pointer}
+    .nav-cta,.btn-primary{background:linear-gradient(110deg,var(--accent),#536dff 55%,#23bde7);color:#fff;box-shadow:0 10px 28px rgba(105,89,255,.24)}
+    .nav-cta:hover,.btn:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(105,89,255,.28)}
+    .menu-btn{display:none;background:transparent;color:white;border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:1.25rem}
+    .hero{min-height:calc(100vh - 76px);display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:65px;padding:80px 0 95px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border:1px solid rgba(33,212,253,.25);border-radius:999px;background:rgba(33,212,253,.07);color:#a4efff;font-size:.82rem;font-weight:750;margin-bottom:22px}
+    .dot{width:8px;height:8px;background:#4be2a5;border-radius:50%;box-shadow:0 0 14px #4be2a5}
+    h1{font-size:clamp(3rem,6vw,5.6rem);line-height:1.04;letter-spacing:-.065em;margin-bottom:22px}
+    .gradient-text{background:linear-gradient(100deg,#fff 8%,#a99bff 48%,#56e3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{font-size:1.08rem;color:var(--muted);max-width:610px}
+    .hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin:30px 0 32px}
+    .btn-outline{border-color:var(--line);background:rgba(255,255,255,.025);color:var(--text)}
+    .quick-info{display:flex;gap:24px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+    .quick-info span{display:flex;align-items:center;gap:8px}
+    .visual{position:relative;display:grid;place-items:center;min-height:430px}
+    .orb{position:absolute;width:330px;height:330px;border-radius:50%;background:linear-gradient(135deg,rgba(124,92,255,.65),rgba(33,212,253,.22));filter:blur(1px);animation:float 6s ease-in-out infinite}
+    .portrait-card{position:relative;width:min(350px,100%);padding:14px;border:1px solid rgba(255,255,255,.18);border-radius:32px;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.025));box-shadow:var(--shadow);transform:rotate(3deg);animation:float 6s ease-in-out infinite}
+    .portrait-inner{min-height:380px;border-radius:23px;background:radial-gradient(circle at 50% 30%,rgba(33,212,253,.2),transparent 35%),linear-gradient(150deg,#1b2440,#0d1220);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;overflow:hidden}
+    .avatar{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;font-size:3rem;font-weight:900;color:white;background:linear-gradient(135deg,var(--accent),var(--accent2));border:5px solid rgba(255,255,255,.17);box-shadow:0 0 55px rgba(124,92,255,.4);margin-bottom:22px}
+    .portrait-inner h2{font-size:1.65rem;letter-spacing:-.04em}
+    .portrait-inner p{font-size:.92rem;color:var(--muted);margin-top:5px}
+    .mini-tag{margin-top:23px;padding:9px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04);font-size:.83rem;color:#d8e3ff}
+    .float-chip{position:absolute;padding:12px 15px;border:1px solid var(--line);border-radius:15px;background:rgba(16,22,37,.9);backdrop-filter:blur(12px);box-shadow:var(--shadow);font-size:.86rem;font-weight:750;animation:float 5s ease-in-out infinite}
+    .chip-one{top:45px;left:-12px}.chip-two{bottom:45px;right:-12px;animation-delay:-2s}
+    section{padding:88px 0}
+    .section-head{max-width:690px;margin-bottom:38px}
+    .section-kicker{color:var(--accent2);font-size:.78rem;font-weight:850;letter-spacing:.17em;text-transform:uppercase;margin-bottom:10px}
+    h2.section-title{font-size:clamp(2rem,4vw,3.1rem);line-height:1.13;letter-spacing:-.05em;margin-bottom:14px}
+    .section-head p,.muted{color:var(--muted)}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .glass{background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+    .glass h3{font-size:1.2rem;margin-bottom:12px}
+    .glass p{color:var(--muted)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+    .stat{padding:18px 10px;border-radius:17px;background:rgba(255,255,255,.035);border:1px solid var(--line);text-align:center}
+    .stat strong{display:block;font-size:1.35rem;color:#fff}.stat span{font-size:.78rem;color:var(--muted)}
+    .skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+    .skill{padding:22px;border:1px solid var(--line);border-radius:19px;background:rgba(255,255,255,.035);transition:transform .25s,border-color .25s}
+    .skill:hover,.project:hover{transform:translateY(-5px);border-color:rgba(124,92,255,.55)}
+    .skill-icon{width:45px;height:45px;display:grid;place-items:center;border-radius:14px;background:rgba(124,92,255,.14);font-size:1.35rem;margin-bottom:15px}
+    .skill h3{font-size:1rem;margin-bottom:6px}.skill p{font-size:.84rem;color:var(--muted)}
+    .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .project{overflow:hidden;border:1px solid var(--line);border-radius:22px;background:var(--panel);transition:transform .25s,border-color .25s}
+    .project-art{height:165px;display:grid;place-items:center;font-size:3.4rem;background:radial-gradient(circle at 25% 30%,rgba(124,92,255,.35),transparent 42%),linear-gradient(135deg,#18213a,#101625)}
+    .project-body{padding:23px}.project-body h3{font-size:1.12rem;margin-bottom:9px}.project-body p{color:var(--muted);font-size:.9rem}
+    .tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:17px}.tag{font-size:.72rem;padding:5px 9px;border:1px solid var(--line);border-radius:999px;color:#cbd5ec}
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .service{padding:25px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.035)}
+    .service .service-icon{font-size:1.8rem;margin-bottom:13px}.service h3{margin-bottom:8px}.service p{font-size:.9rem;color:var(--muted)}
+    .contact-panel{display:grid;grid-template-columns:1fr .9fr;gap:30px;padding:38px;border:1px solid var(--line);border-radius:28px;background:radial-gradient(circle at 100% 0,rgba(124,92,255,.15),transparent 36%),var(--panel)}
+    .contact-panel h2{font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-.05em;line-height:1.12;margin-bottom:16px}
+    .contact-panel p{color:var(--muted)}
+    .contact-links{display:grid;gap:12px;align-content:center}
+    .contact-link{display:flex;gap:13px;align-items:center;padding:15px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.035);transition:background .2s}
+    .contact-link:hover{background:rgba(255,255,255,.075)}
+    .contact-link .icon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(33,212,253,.1)}
+    .contact-link small{display:block;color:var(--muted);font-size:.75rem}.contact-link strong{font-size:.9rem;overflow-wrap:anywhere}
+    footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+    .footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    @keyframes float{0%,100%{translate:0 0}50%{translate:0 -12px}}
+    @media(max-width:900px){.hero{gap:25px;grid-template-columns:1fr  .8fr}.skills-grid{grid-template-columns:repeat(2,1fr)}.projects-grid,.services-grid{grid-template-columns:repeat(2,1fr)}.chip-one{left:0}.chip-two{right:0}}
+    @media(max-width:700px){
+      nav{height:68px}.menu-btn{display:block}.nav-cta{display:none}
+      .nav-links{display:none;position:absolute;top:68px;left:0;right:0;padding:20px 5%;background:#0c1120;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:18px}
+      .nav-links.open{display:flex}.hero{grid-template-columns:1fr;padding:65px 0 50px;gap:15px;min-height:auto}.hero-copy{text-align:center}.hero p{margin:auto}.hero-actions,.quick-info{justify-content:center}.visual{min-height:390px}.orb{width:270px;height:270px}.portrait-card{width:min(310px,88%)}.portrait-inner{min-height:330px}.chip-one{left:2%}.chip-two{right:2%}
+      section{padding:65px 0}.about-grid,.contact-panel{grid-template-columns:1fr}.projects-grid,.services-grid{grid-template-columns:1fr}.contact-panel{padding:25px}.stats{gap:8px}.stat strong{font-size:1.15rem}
+    }
+    @media(max-width:420px){h1{font-size:2.8rem}.skills-grid{grid-template-columns:1fr 1fr}.skill{padding:16px}.skill p{font-size:.78rem}.quick-info{gap:12px;font-size:.8rem}.float-chip{font-size:.75rem;padding:9px 11px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="container">
+      <a class="brand" href="#home">HARISH<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#services">Services</a><a href="#contact">Contact</a>
+      </div>
+      <a class="nav-cta" href="#contact">Let's Connect ↗</a>
+    </nav>
+  </div>
+
+  <main>
+    <section class="hero container" id="home">
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span class="dot"></span> Founder &amp; CEO · YashViTech IT Solution</div>
+        <h1>Building ideas<br />into <span class="gradient-text">digital reality.</span></h1>
+        <p>I'm Harish Sen — a technology enthusiast focused on software development, practical learning, and building digital solutions that help businesses grow.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">Explore My Work <span>↗</span></a>
+          <a class="btn btn-outline" href="#contact">Contact Me</a>
+        </div>
+        <div class="quick-info">
+          <span>📍 Raipur, Chhattisgarh</span><span>💻 Web &amp; Software</span>
+        </div>
+      </div>
+      <div class="visual reveal" aria-label="Portfolio profile card">
+        <div class="orb"></div>
+        <div class="portrait-card">
+          <div class="portrait-inner">
+            <div class="avatar">HS</div>
+            <h2>Harish Sen</h2>
+            <p>Founder · Developer · Lifelong Learner</p>
+            <div class="mini-tag">Turning vision into technology ✦</div>
+          </div>
+        </div>
+        <div class="float-chip chip-one">⚡ Build · Learn · Lead</div>
+        <div class="float-chip chip-two">🚀 YashViTech</div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head reveal"><div class="section-kicker">A little about me</div><h2 class="section-title">Technology with a purpose.</h2><p>I enjoy combining technical skills, problem-solving, and collaboration to turn ideas into useful digital experiences.</p></div>
+        <div class="about-grid">
+          <article class="glass reveal"><h3>My journey</h3><p>As Founder &amp; CEO of YashViTech IT Solution, I work around technology solutions and practical skill development. My focus is on creating meaningful projects, helping learners gain hands-on experience, and supporting businesses with digital solutions.</p></article>
+          <article class="glass reveal"><h3>What drives me</h3><p>Continuous learning, building real-world projects, and making technology more accessible. I believe the best way to learn is to build, test, improve, and share.</p><div class="stats"><div class="stat"><strong>Build</strong><span>Real projects</span></div><div class="stat"><strong>Learn</strong><span>Every day</span></div><div class="stat"><strong>Grow</strong><span>Together</span></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head reveal"><div class="section-kicker">My toolkit</div><h2 class="section-title">Skills &amp; technologies.</h2><p>A flexible toolkit for building web applications, APIs, and practical digital products.</p></div>
+        <div class="skills-grid">
+          <article class="skill reveal"><div class="skill-icon">🌐</div><h3>Frontend</h3><p>HTML, CSS, JavaScript, React</p></article>
+          <article class="skill reveal"><div class="skill-icon">⚙️</div><h3>Backend</h3><p>Python, Django, REST APIs</p></article>
+          <article class="skill reveal"><div class="skill-icon">🗄️</div><h3>Databases</h3><p>SQL, data modelling, CRUD</p></article>
+          <article class="skill reveal"><div class="skill-icon">📱</div><h3>App Development</h3><p>React Native, responsive UI</p></article>
+          <article class="skill reveal"><div class="skill-icon">🔧</div><h3>Tools</h3><p>Git, GitHub, VS Code</p></article>
+          <article class="skill reveal"><div class="skill-icon">🤖</div><h3>AI Integration</h3><p>AI-powered workflows and APIs</p></article>
+          <article class="skill reveal"><div class="skill-icon">🚀</div><h3>Deployment</h3><p>Netlify, Vercel, web hosting</p></article>
+          <article class="skill reveal"><div class="skill-icon">🧩</div><h3>Problem Solving</h3><p>Debugging, teamwork, iteration</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head reveal"><div class="section-kicker">Selected work</div><h2 class="section-title">Projects &amp; ideas.</h2><p>A sample of the kinds of digital products and solutions I enjoy creating. Replace these cards with your live projects.</p></div>
+        <div class="projects-grid">
+          <article class="project reveal"><div class="project-art">📊</div><div class="project-body"><h3>GrowthOS — Business Platform</h3><p>A concept for managing leads, campaigns, customer communication, and business growth from one platform.</p><div class="tags"><span class="tag">React</span><span class="tag">Django</span><span class="tag">CRM</span></div></div></article>
+          <article class="project reveal"><div class="project-art">🧑‍💻</div><div class="project-body"><h3>Learning &amp; Training Portal</h3><p>A practical learning experience for courses, projects, student progress, and hands-on technical training.</p><div class="tags"><span class="tag">Web App</span><span class="tag">REST API</span><span class="tag">Education</span></div></div></article>
+          <article class="project reveal"><div class="project-art">🤝</div><div class="project-body"><h3>Community Portal</h3><p>A community-focused portal concept for member services, business listings, events, and announcements.</p><div class="tags"><span class="tag">React</span><span class="tag">Python</span><span class="tag">Community</span></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head reveal"><div class="section-kicker">How I can help</div><h2 class="section-title">Services &amp; collaboration.</h2><p>From an early idea to a working digital product, let's create something useful.</p></div>
+        <div class="services-grid">
+          <article class="service reveal"><div class="service-icon">💻</div><h3>Web Development</h3><p>Responsive websites, dashboards, and full-stack web applications tailored to your needs.</p></article>
+          <article class="service reveal"><div class="service-icon">📲</div><h3>App &amp; API Solutions</h3><p>Mobile app interfaces, backend APIs, and integrations that connect your digital tools.</p></article>
+          <article class="service reveal"><div class="service-icon">🎓</div><h3>Practical Tech Learning</h3><p>Project-based learning, coding guidance, and hands-on development experience.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div><div class="section-kicker">Get in touch</div><h2>Have an idea?<br /><span class="gradient-text">Let's build it.</span></h2><p>Have a project, collaboration, or learning opportunity in mind? Reach out and let's talk.</p><div style="margin-top:25px"><a class="btn btn-primary" href="https://www.yashvitech.com/" target="_blank" rel="noopener noreferrer">Visit YashViTech ↗</a></div></div>
+          <div class="contact-links">
+            <a class="contact-link" href="mailto:info.yashvitech@gmail.com"><span class="icon">✉️</span><span><small>Email</small><strong>info.yashvitech@gmail.com</strong></span></a>
+            <a class="contact-link" href="tel:+918640091593"><span class="icon">📞</span><span><small>Phone</small><strong>+91 86400 91593</strong></span></a>
+            <a class="contact-link" href="https://www.yashvitech.com/" target="_blank" rel="noopener noreferrer"><span class="icon">🌐</span><span><small>Website</small><strong>www.yashvitech.com</strong></span></a>
+            <a class="contact-link" href="https://www.instagram.com/yashvitechraipur/" target="_blank" rel="noopener noreferrer"><span class="icon">📸</span><span><small>Instagram</small><strong>@yashvitechraipur</strong></span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container footer-inner"><span>© <span id="year"></span> Harish Sen. All rights reserved.</span><span>Designed with purpose ✦</span></div></footer>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+      menuBtn.textContent = isOpen ? '✕' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
